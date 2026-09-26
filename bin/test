@@ -37,7 +37,7 @@ if [ -d "output/main" ]; then
     cd ..
     
     echo "=== Running tests ==="
-    GOGC=1000 ./output/go_test_app > output/actual_output.txt
+    GOGC=1000 ./output/go_test_app > output/actual_output.txt 2>&1
     
     if cmp -s output/actual_output.txt test/expected_output.txt; then
         echo "Test passed! Output matches expected_output.txt"
