@@ -18,5 +18,16 @@ main = do
   Console.log "log in groupCollapsed"
   Console.groupEnd
   Console.groupEnd
-  Console.grouped "grouped" do 
+  Console.grouped "grouped" do
     Console.log "log in grouped"
+  Console.logShow 42
+  Console.warnShow true
+  Console.errorShow "err"
+  Console.infoShow [1, 2]
+  Console.debugShow { a: 1 }
+  Console.time "timer"
+  Console.timeLog "timer"
+  Console.timeEnd "timer"
+  Console.clear
+  Console.groupEnd
+  Console.log "after clear"

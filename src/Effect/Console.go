@@ -1,4 +1,4 @@
-package Effect_Console
+package console
 
 import (
 	"fmt"
@@ -17,66 +17,53 @@ func getIndent() string {
 	return strings.Repeat("  ", int(ind))
 }
 
-func Log(s string, _ interface{}) interface{} {
+func Log(s string) {
 	fmt.Printf("%s%s\n", getIndent(), s)
-	return nil
 }
 
-func Warn(s string, _ interface{}) interface{} {
+func Warn(s string) {
 	fmt.Printf("%s%s\n", getIndent(), s)
-	return nil
 }
 
-func Error(s string, _ interface{}) interface{} {
+func Error(s string) {
 	fmt.Fprintf(os.Stderr, "%s%s\n", getIndent(), s)
-	return nil
 }
 
-func Info(s string, _ interface{}) interface{} {
+func Info(s string) {
 	fmt.Printf("%s%s\n", getIndent(), s)
-	return nil
 }
 
-func Debug(s string, _ interface{}) interface{} {
+func Debug(s string) {
 	fmt.Printf("%s%s\n", getIndent(), s)
-	return nil
 }
 
-func Time(s string, _ interface{}) interface{} {
+func Time(s string) {
 	fmt.Printf("%s%s\n", getIndent(), s)
-	return nil
 }
 
-func TimeLog(s string, _ interface{}) interface{} {
+func TimeLog(s string) {
 	fmt.Printf("%s%s\n", getIndent(), s)
-	return nil
 }
 
-func TimeEnd(s string, _ interface{}) interface{} {
+func TimeEnd(s string) {
 	fmt.Printf("%s%s\n", getIndent(), s)
-	return nil
 }
 
-func Clear(_ interface{}) interface{} {
-	return nil
-}
+func Clear() {}
 
-func Group(s string, _ interface{}) interface{} {
+func Group(s string) {
 	fmt.Printf("%s%s\n", getIndent(), s)
 	atomic.AddInt32(&indentation, 1)
-	return nil
 }
 
-func GroupCollapsed(s string, _ interface{}) interface{} {
+func GroupCollapsed(s string) {
 	fmt.Printf("%s%s\n", getIndent(), s)
 	atomic.AddInt32(&indentation, 1)
-	return nil
 }
 
-func GroupEnd(_ interface{}) interface{} {
+func GroupEnd() {
 	ind := atomic.LoadInt32(&indentation)
 	if ind > 0 {
 		atomic.AddInt32(&indentation, -1)
 	}
-	return nil
 }

@@ -9,3 +9,12 @@ group
     log in groupCollapsed
 grouped
   log in grouped
+42
+true
+"err"
+[1,2]
+{ a: 1 }
+timer
+timer
+timer
+after clear
